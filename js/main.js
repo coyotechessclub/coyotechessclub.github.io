@@ -107,6 +107,29 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => { /* member list stays hidden */ });
   }
 
+  // ---------- 6) Daily puzzle (Chess.com Published-Data API) ----------
+  // Chess.com does not allow its puzzle page inside an iframe, so we load the
+  // puzzle data instead. If the API is unavailable, the logo and link stay.
+  const puzzleImg = document.getElementById('puzzle-img');
+  if (puzzleImg) {
+    puzzleImg.classList.add('is-logo');
+    fetch('https://api.chess.com/pub/puzzle')
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(pz => {
+        if (pz.title) document.getElementById('puzzle-title').textContent = pz.title;
+        if (pz.url) {
+          document.getElementById('puzzle-link').href = pz.url;
+          document.getElementById('puzzle-btn').href = pz.url;
+        }
+        if (pz.image) {
+          puzzleImg.src = pz.image;
+          puzzleImg.alt = 'Chess.com daily puzzle board: ' + (pz.title || 'today’s position');
+          puzzleImg.classList.remove('is-logo');
+        }
+      })
+      .catch(() => { /* keep the logo and the link to Chess.com */ });
+  }
+
   // ---------- 4) Join form ----------
   const form = document.getElementById('join-form');
   if (!form) return;
