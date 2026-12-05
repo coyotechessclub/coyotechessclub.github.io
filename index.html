@@ -218,11 +218,15 @@
       <a class="btn" href="https://www.chess.com/club/chess-club-at-csusb" target="_blank" rel="noopener">Join us on Chess.com</a>
       <p class="privacy">Club data is loaded live from the Chess.com Published-Data API.</p>
     </div>
-    <div class="puzzle">
+       <div class="puzzle card" id="daily-puzzle">
       <h3>Daily Puzzle</h3>
-      <iframe src="https://www.chess.com/daily_puzzle" title="Chess.com daily puzzle" loading="lazy"></iframe>
+      <p class="meta" id="puzzle-title">Today’s puzzle from Chess.com</p>
+      <a id="puzzle-link" href="https://www.chess.com/daily-chess-puzzle" target="_blank" rel="noopener">
+        <img id="puzzle-img" src="img/logo-512.png" alt="Chess Club at CSUSB logo" width="400" height="400">
+      </a>
+      <a class="btn" id="puzzle-btn" href="https://www.chess.com/daily-chess-puzzle" target="_blank" rel="noopener">Solve on Chess.com</a>
     </div>
-  </div>
+     </div>  
 </section>
 
 <!-- ========== NEWS (from MySQL) ========== -->
